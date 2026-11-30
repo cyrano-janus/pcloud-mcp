@@ -126,6 +126,36 @@ func (c *Client) ListFolder(ctx context.Context, folderID int64) (model.Metadata
 func (c *Client) Stat(ctx context.Context, fileID int64) (model.Metadata, error) {
 	return c.meta(ctx, "stat", url.Values{"fileid": {id(fileID)}})
 }
+
+// Checksum returns pCloud's SHA-256 and the metadata tied to that checksum.
+// EU accounts expose SHA-256; a missing or malformed value fails closed.
+func (c *Client) Checksum(ctx context.Context, fileID int64) (string, model.Metadata, error) {
+	var out struct {
+		SHA256   string         `json:"sha256"`
+		Metadata model.Metadata `json:"metadata"`
+	}
+	if err := c.call(ctx, "checksumfile", url.Values{"fileid": {id(fileID)}}, &out); err != nil {
+		return "", model.Metadata{}, err
+	}
+	if len(out.SHA256) != 64 {
+		return "", model.Metadata{}, ErrResponse
+	}
+	for _, ch := range out.SHA256 {
+		if ch < '0' || ch > '9' {
+			if ch < 'a' || ch > 'f' {
+				return "", model.Metadata{}, ErrResponse
+			}
+		}
+	}
+	return out.SHA256, out.Metadata, nil
+}
+func (c *Client) DeleteFile(ctx context.Context, fileID int64) (model.Metadata, error) {
+	m, err := c.meta(ctx, "deletefile", url.Values{"fileid": {id(fileID)}})
+	if err == nil && (!m.IsDeleted || m.FileID != fileID) {
+		return model.Metadata{}, ErrResponse
+	}
+	return m, err
+}
 func (c *Client) CreateFolder(ctx context.Context, folderID int64, name string) (model.Metadata, error) {
 	return c.meta(ctx, "createfolder", url.Values{"folderid": {id(folderID)}, "name": {name}})
 }

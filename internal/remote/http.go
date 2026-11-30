@@ -164,7 +164,7 @@ func newHandler(cfg config.Config, server *mcp.Server, client *http.Client) (htt
 	mux := http.NewServeMux()
 	mux.Handle("/mcp", secured)
 	scopes := []string{"files:read"}
-	if cfg.EnableWrites {
+	if cfg.EnableWrites || cfg.EnableDedupDelete {
 		scopes = append(scopes, "files:write")
 	}
 	metadata := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

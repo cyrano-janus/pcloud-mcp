@@ -50,6 +50,46 @@ func TestFolderMetadataAndTextErrors(t *testing.T) {
 		t.Fatal("text API error exposed as contents")
 	}
 }
+func TestChecksumAndTrashDelete(t *testing.T) {
+	c, _ := New("eu", "token")
+	c.http.Transport = transportFunc(func(r *http.Request) (*http.Response, error) {
+		if err := r.ParseForm(); err != nil {
+			t.Fatal(err)
+		}
+		if r.URL.RawQuery != "" || r.Form.Get("fileid") != "11" || r.Form.Get("access_token") != "token" {
+			t.Fatal("unsafe checksum/delete request")
+		}
+		switch r.URL.Path {
+		case "/checksumfile":
+			return response(`{"result":0,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","metadata":{"fileid":11,"name":"a.jpg","ismine":true}}`), nil
+		case "/deletefile":
+			return response(`{"result":0,"metadata":{"fileid":11,"name":"a.jpg","ismine":true,"isdeleted":true}}`), nil
+		default:
+			t.Fatal("unexpected provider method", r.URL.Path)
+			return nil, nil
+		}
+	})
+	digest, m, err := c.Checksum(context.Background(), 11)
+	if err != nil || len(digest) != 64 || m.FileID != 11 {
+		t.Fatal("checksum failed", err)
+	}
+	deleted, err := c.DeleteFile(context.Background(), 11)
+	if err != nil || !deleted.IsDeleted {
+		t.Fatal("trash deletion not verified", err)
+	}
+	c.http.Transport = transportFunc(func(*http.Request) (*http.Response, error) {
+		return response(`{"result":0,"sha256":"bad","metadata":{}}`), nil
+	})
+	if _, _, err := c.Checksum(context.Background(), 11); !errors.Is(err, ErrResponse) {
+		t.Fatal("invalid digest accepted", err)
+	}
+	c.http.Transport = transportFunc(func(*http.Request) (*http.Response, error) {
+		return response(`{"result":0,"metadata":{"fileid":11}}`), nil
+	})
+	if _, err := c.DeleteFile(context.Background(), 11); !errors.Is(err, ErrResponse) {
+		t.Fatal("unconfirmed deletion accepted", err)
+	}
+}
 func TestMultipartSafety(t *testing.T) {
 	c, _ := New("eu", "token")
 	c.http.Transport = transportFunc(func(r *http.Request) (*http.Response, error) {

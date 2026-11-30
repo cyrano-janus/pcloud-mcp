@@ -16,6 +16,8 @@ type Metadata struct {
 	Name           string `json:"name"`
 	IsFolder       bool   `json:"isfolder"`
 	IsMine         bool   `json:"ismine"`
+	IsShared       bool   `json:"isshared,omitempty"`
+	IsDeleted      bool   `json:"isdeleted,omitempty"`
 	Size           int64  `json:"size"`
 	ContentType    string `json:"contenttype,omitempty"`
 	Created        string `json:"created,omitempty"`

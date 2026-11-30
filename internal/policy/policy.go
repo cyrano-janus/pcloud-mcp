@@ -23,8 +23,9 @@ func WithPrincipal(ctx context.Context, p Principal) context.Context {
 func FromContext(ctx context.Context) Principal { p, _ := ctx.Value(key{}).(Principal); return p }
 
 type Policy struct {
-	UserID       int64
-	EnableWrites bool
+	UserID            int64
+	EnableWrites      bool
+	EnableDedupDelete bool
 }
 
 func (p Policy) Authorize(actor Principal, op string, owner bool) error {
@@ -32,8 +33,12 @@ func (p Policy) Authorize(actor Principal, op string, owner bool) error {
 		return ErrDenied
 	}
 	switch op {
-	case "whoami", "list_folder", "get_file_info", "search_files", "read_text_file", "get_video_frames":
+	case "whoami", "list_folder", "get_file_info", "search_files", "read_text_file", "get_video_frames", "find_exact_duplicates":
 		return nil
+	case "delete_exact_duplicate":
+		if p.EnableDedupDelete && actor.Write {
+			return nil
+		}
 	case "create_folder", "copy_file", "upload_file", "save_artifact":
 		if p.EnableWrites && actor.Write {
 			return nil

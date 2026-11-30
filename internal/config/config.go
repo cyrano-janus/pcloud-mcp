@@ -16,6 +16,8 @@ type Config struct {
 	UserID, RootFolderID                                                     int64
 	RenderProxy                                                              bool
 	EnableWrites                                                             bool
+	EnableDedupDelete                                                        bool
+	EnableDedupScan                                                          bool
 	EnableVideo                                                              bool
 	Transport, Listen, PublicURL                                             string
 	TLSCert, TLSKey                                                          string

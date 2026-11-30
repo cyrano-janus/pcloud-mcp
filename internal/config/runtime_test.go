@@ -33,6 +33,20 @@ func TestVideoFlag(t *testing.T) {
 		}
 	}
 }
+func TestDedupDeleteFlag(t *testing.T) {
+	values := map[string]string{"PCLOUD_ACCESS_TOKEN": "fixture", "PCLOUD_REGION": "eu", "PCLOUD_USER_ID": "7", "PCLOUD_ROOT_FOLDER_ID": "10", "PCLOUD_ENABLE_DEDUP_DELETE": "true"}
+	load := func() (Config, error) {
+		return Load(func(k string) (string, bool) { v, ok := values[k]; return v, ok })
+	}
+	cfg, err := load()
+	if err != nil || !cfg.EnableDedupDelete || cfg.EnableWrites {
+		t.Fatal("dedup flag did not stay isolated", err)
+	}
+	values["PCLOUD_ENABLE_DEDUP_DELETE"] = "yes"
+	if _, err := load(); err == nil {
+		t.Fatal("invalid dedup flag accepted")
+	}
+}
 
 func TestRuntimeConfig(t *testing.T) {
 	base := map[string]string{"PCLOUD_ACCESS_TOKEN": "test-value", "PCLOUD_REGION": "eu", "PCLOUD_USER_ID": "7", "PCLOUD_ROOT_FOLDER_ID": "10"}

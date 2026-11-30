@@ -45,6 +45,11 @@ Schlüsselrotation und Claude-Interoperabilität. Die [SPEC v1.0](SPEC.md) legt 
 bleibt bis zum vollständigen Release-Gate ein Release Candidate. Bilder wurden als Metadaten aufgelistet,
 aber nicht heruntergeladen oder analysiert.
 
+Eine lokale, noch nicht bereitgestellte Erweiterung für [exakte Duplikate](docs/deduplication.md)
+findet SHA-256-bestätigte Kopien von Bildern und Videos und kann eine ausdrücklich
+bezeichnete Kopie in den pCloud-Papierkorb verschieben. Sie ist im Live-Dienst
+weiterhin deaktiviert; eine echte Datei-Abnahme steht aus.
+
 ## Verwendete Dienste
 
 | Dienst | Aufgabe im Projekt | Tatsächlich verwendet |

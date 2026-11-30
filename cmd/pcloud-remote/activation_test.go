@@ -108,3 +108,18 @@ func TestRemoteJWTActivationWithoutIntrospectionCredentials(t *testing.T) {
 		t.Fatal("JWT activation failed", err)
 	}
 }
+func TestRemoteDedupDeleteIsExplicitAndIsolated(t *testing.T) {
+	env := activationEnvironment(t)
+	env["PCLOUD_ENABLE_DEDUP_DELETE"] = "true"
+	called := false
+	_, err := runtimeHandler(context.Background(), func(k string) (string, bool) { v, ok := env[k]; return v, ok }, func(_ context.Context, cfg config.Config) (http.Handler, error) {
+		called = true
+		if !cfg.EnableDedupDelete || cfg.EnableWrites {
+			t.Fatal("general writes exposed")
+		}
+		return http.NotFoundHandler(), nil
+	})
+	if err != nil || !called {
+		t.Fatal("explicit dedup activation failed", err)
+	}
+}

@@ -24,7 +24,7 @@ func Run(ctx context.Context, cfg config.Config) error {
 		if err != nil {
 			return err
 		}
-		svc = service.New(api, policy.Policy{UserID: cfg.UserID, EnableWrites: cfg.EnableWrites}, cfg.RootFolderID, os.Stderr)
+		svc = service.New(api, policy.Policy{UserID: cfg.UserID, EnableWrites: cfg.EnableWrites, EnableDedupDelete: cfg.EnableDedupDelete}, cfg.RootFolderID, os.Stderr)
 	}
 	s := New(cfg, svc)
 	if cfg.Transport == "http" {
@@ -57,7 +57,7 @@ func HTTPHandler(ctx context.Context, cfg config.Config) (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	svc := service.New(api, policy.Policy{UserID: cfg.UserID, EnableWrites: cfg.EnableWrites}, cfg.RootFolderID, os.Stderr)
+	svc := service.New(api, policy.Policy{UserID: cfg.UserID, EnableWrites: cfg.EnableWrites, EnableDedupDelete: cfg.EnableDedupDelete}, cfg.RootFolderID, os.Stderr)
 	return checkedHTTPHandler(ctx, cfg, svc)
 }
 

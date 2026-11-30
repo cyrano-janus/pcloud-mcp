@@ -47,7 +47,7 @@ func sessionAPI(t *testing.T, cfg config.Config, api service.API) *mcp.ClientSes
 	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	t.Cleanup(cancel)
-	svc := service.New(api, policy.Policy{UserID: 7, EnableWrites: cfg.EnableWrites}, 10, &bytes.Buffer{})
+	svc := service.New(api, policy.Policy{UserID: 7, EnableWrites: cfg.EnableWrites, EnableDedupDelete: cfg.EnableDedupDelete}, 10, &bytes.Buffer{})
 	srv := New(cfg, svc)
 	a, b := mcp.NewInMemoryTransports()
 	ss, err := srv.Connect(ctx, a, nil)
@@ -151,6 +151,22 @@ func TestVideoRegistration(t *testing.T) {
 		}
 	}
 	t.Fatal("video tool missing")
+}
+func TestDedupDeleteRegistration(t *testing.T) {
+	cs := session(t, config.Config{UserID: 7, EnableDedupDelete: true})
+	listed, err := cs.ListTools(context.Background(), nil)
+	if err != nil || len(listed.Tools) != 7 {
+		t.Fatal("isolated dedup tool surface incorrect", err)
+	}
+	for _, tool := range listed.Tools {
+		if tool.Name == "delete_exact_duplicate" {
+			if tool.Annotations == nil || tool.Annotations.ReadOnlyHint || tool.Annotations.DestructiveHint == nil || !*tool.Annotations.DestructiveHint {
+				t.Fatal("delete tool not marked destructive")
+			}
+			return
+		}
+	}
+	t.Fatal("delete tool missing")
 }
 func TestHTTPDoesNotTrustLocalOwner(t *testing.T) {
 	cs := session(t, config.Config{Transport: "http", UserID: 7, EnableWrites: true})
