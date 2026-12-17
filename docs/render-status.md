@@ -4,10 +4,11 @@
 
 Anlass: Go-Toolchain 1.26.12 und `go-jose` v4.1.6 (#2, #3). Die CI auf `main`
 war seit `416f862` (30. November) wegen `govulncheck` rot; nach #2 ist sie
-wieder grün. Ob die rote CI ein Deployment verhindert hat, ist offen: Die
-Blueprints setzen `checksPass`, der reale Dienst lief laut Abschnitt
-„Tatsächliche CI/CD-Einstellungen“ unten aber mit `autoDeployTrigger=commit`;
-eine spätere Umstellung im Dashboard ist hier nicht belegt. `go-jose` v4.1.6 lehnt RSA-Schlüssel über 4096 Bit im JWKS ab;
+wieder grün. Im Render-Dashboard steht der Dienst laut Betreiber (Stand
+17. Dezember) auf „After CI Checks Pass“; der Abschnitt „Tatsächliche
+CI/CD-Einstellungen“ unten (`autoDeployTrigger=commit`) beschreibt den Stand
+bei der Anlage. Seit wann umgestellt ist, ist nicht belegt – ob `416f862`
+live ging, bleibt daher offen. `go-jose` v4.1.6 lehnt RSA-Schlüssel über 4096 Bit im JWKS ab;
 die Anmeldung war daher erneut zu prüfen.
 
 | Prüfung | Ergebnis |
