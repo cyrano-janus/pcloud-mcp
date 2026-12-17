@@ -3,9 +3,11 @@
 ## Nachprüfung am 17. Dezember 2026
 
 Anlass: Go-Toolchain 1.26.12 und `go-jose` v4.1.6 (#2, #3). Die CI auf `main`
-war seit `416f862` (30. November) wegen `govulncheck` rot; mit
-`autoDeployTrigger: checksPass` ging dieser Stand nicht live. Nach #2 ist die
-CI wieder grün. `go-jose` v4.1.6 lehnt RSA-Schlüssel über 4096 Bit im JWKS ab;
+war seit `416f862` (30. November) wegen `govulncheck` rot; nach #2 ist sie
+wieder grün. Ob die rote CI ein Deployment verhindert hat, ist offen: Die
+Blueprints setzen `checksPass`, der reale Dienst lief laut Abschnitt
+„Tatsächliche CI/CD-Einstellungen“ unten aber mit `autoDeployTrigger=commit`;
+eine spätere Umstellung im Dashboard ist hier nicht belegt. `go-jose` v4.1.6 lehnt RSA-Schlüssel über 4096 Bit im JWKS ab;
 die Anmeldung war daher erneut zu prüfen.
 
 | Prüfung | Ergebnis |
@@ -21,7 +23,8 @@ die Anmeldung war daher erneut zu prüfen.
 
 Die Zeilen „(Betreiber)“ hat der Betreiber in ChatGPT ausgeführt und das
 Ergebnis zusammengefasst gemeldet; einzelne Antworten liegen nicht vor. Die
-Prüfungen ohne Anmeldung sind direkt gemessen. Dateien wurden nicht verändert.
+Prüfungen ohne Anmeldung sind direkt gemessen (nur GET). Laut Betreiber wurden
+keine Dateien verändert.
 
 ## Prüfung am 13. Oktober 2026
 
