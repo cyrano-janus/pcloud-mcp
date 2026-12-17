@@ -1,4 +1,29 @@
-# Render-Status, geprüft am 13. Oktober 2026
+# Render-Status
+
+## Nachprüfung am 17. Dezember 2026
+
+Anlass: Go-Toolchain 1.26.12 und `go-jose` v4.1.6 (#2, #3). Die CI auf `main`
+war seit `416f862` (30. November) wegen `govulncheck` rot; mit
+`autoDeployTrigger: checksPass` ging dieser Stand nicht live. Nach #2 ist die
+CI wieder grün. `go-jose` v4.1.6 lehnt RSA-Schlüssel über 4096 Bit im JWKS ab;
+die Anmeldung war daher erneut zu prüfen.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `main` zum Prüfzeitpunkt | `89370c5` (CI erfolgreich) |
+| Tatsächlich deployter Commit | nicht geprüft (kein Render-Zugriff) |
+| HTTPS `/healthz` | 200 |
+| OAuth Protected Resource Metadata | 200, ausschließlich `files:read` |
+| `/mcp` ohne Token | 401 |
+| Anmeldung über Descope aus ChatGPT | erfolgreich (Betreiber) |
+| `whoami`, `list_folder`, `get_file_info` | erfolgreich (Betreiber) |
+| Kontowurzel außerhalb des erlaubten Ordners | verweigert (Betreiber) |
+
+Die Zeilen „(Betreiber)“ hat der Betreiber in ChatGPT ausgeführt und das
+Ergebnis zusammengefasst gemeldet; einzelne Antworten liegen nicht vor. Die
+Prüfungen ohne Anmeldung sind direkt gemessen. Dateien wurden nicht verändert.
+
+## Prüfung am 13. Oktober 2026
 
 Der bestehende Free-Dienst in Frankfurt läuft jetzt mit OAuth-geschütztem,
 rein lesendem MCP. Die initiale Bereitschaftsprüfung unten ist historisch.
