@@ -34,8 +34,9 @@ Descope dokumentiert [MCP-Ressourcen und OAuth](https://docs.descope.com/identit
 mit Resource Indicators, Discovery, JWKS und Authorization Code Flow.
 Der Server unterstützt jetzt signierte RS256-JWTs über einen fest konfigurierten
 JWKS-Endpunkt. Kryptographie und Schlüsselprüfung übernimmt `coreos/go-oidc`
-v3.21.0 mit `go-jose` v4.1.4; kein eigener Token-Aussteller.
+v3.21.0 mit `go-jose` v4.1.6; kein eigener Token-Aussteller.
 Andere Algorithmen, unbekannte Signaturschlüssel, fremde Issuer/Subjects,
+RSA-Schlüssel im JWKS dürfen höchstens 4096 Bit lang sein (Grenze ab `go-jose` v4.1.6).
 falsche Audience und abgelaufene Tokens werden abgewiesen.
 
 ### Noch nötige Betreiberaktionen
