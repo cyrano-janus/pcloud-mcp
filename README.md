@@ -8,7 +8,7 @@ Ein MCP-Server in Go, der ChatGPT mit dem eigenen pCloud-Konto verbindet —
 mit OAuth-Anmeldung, serverseitiger Besitzerprüfung und klaren Zugriffsgrenzen.
 
 [![CI](https://github.com/cyrano-janus/pcloud-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/cyrano-janus/pcloud-mcp/actions/workflows/ci.yml)
-[![Go](https://img.shields.io/badge/Go-1.26.9-00ADD8?logo=go&logoColor=white)](go.mod)
+[![Go](https://img.shields.io/badge/Go-1.26.12-00ADD8?logo=go&logoColor=white)](go.mod)
 [![MCP SDK](https://img.shields.io/badge/MCP_Go_SDK-v1.8.0-635BFF)](https://github.com/modelcontextprotocol/go-sdk)
 [![Release](https://img.shields.io/badge/Release-0.3.0--rc.1-F59E0B)](SPEC.md)
 [![Live-Modus](https://img.shields.io/badge/Live--Modus-nur_lesen-15803D)](#aktueller-stand)
@@ -163,7 +163,7 @@ Weitere Grenzen und Bedrohungsmodell: [Sicherheitsdokumentation](docs/security.m
 
 ## Lokal starten
 
-Voraussetzungen: Go **1.26.9** und Python 3 für den Protokoll-Smoke-Test.
+Voraussetzungen: Go **1.26.12** und Python 3 für den Protokoll-Smoke-Test.
 Verwendet werden das offizielle **MCP-Go-SDK v1.8.0** und MCP **2026-07-28**.
 Der Server aktiviert ausschließlich diese MCP-Version; ältere Clients sind
 nicht automatisch kompatibel.
