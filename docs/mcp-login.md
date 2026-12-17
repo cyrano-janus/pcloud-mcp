@@ -36,8 +36,8 @@ Der Server unterstützt jetzt signierte RS256-JWTs über einen fest konfiguriert
 JWKS-Endpunkt. Kryptographie und Schlüsselprüfung übernimmt `coreos/go-oidc`
 v3.21.0 mit `go-jose` v4.1.6; kein eigener Token-Aussteller.
 Andere Algorithmen, unbekannte Signaturschlüssel, fremde Issuer/Subjects,
-RSA-Schlüssel im JWKS dürfen höchstens 4096 Bit lang sein (Grenze ab `go-jose` v4.1.6).
 falsche Audience und abgelaufene Tokens werden abgewiesen.
+RSA-Schlüssel im JWKS dürfen höchstens 4096 Bit lang sein (Grenze ab `go-jose` v4.1.6).
 
 ### Noch nötige Betreiberaktionen
 
