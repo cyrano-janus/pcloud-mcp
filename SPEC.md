@@ -43,7 +43,7 @@ nicht zu diesem Produktumfang.
   <https://modelcontextprotocol.io/specification/2026-07-28>.
 - Offizielles MCP-Go-SDK: <https://github.com/modelcontextprotocol/go-sdk>.
   Implementierungsbaseline ist **v1.8.0**; die gewählte Version wird gepinnt.
-- Go-Toolchain-Baseline **1.26.9**; Änderungen müssen Build und Security-Prüfungen
+- Go-Toolchain-Baseline **1.26.12**; Änderungen müssen Build und Security-Prüfungen
   bestehen und im Release-Nachweis erscheinen.
 - pCloud-API- und OAuth-Semantik werden anhand offizieller Primärquellen geprüft:
   <https://docs.pcloud.com/>.
